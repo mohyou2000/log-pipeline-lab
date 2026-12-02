@@ -1,0 +1,20 @@
+services:
+  opensearch:
+    image: opensearchproject/opensearch:2
+    environment:
+      discovery.type: single-node
+      DISABLE_SECURITY_PLUGIN: "true"
+      DISABLE_INSTALL_DEMO_CONFIG: "true"
+    ports: ["9200:9200"]
+  dashboards:
+    image: opensearchproject/opensearch-dashboards:2
+    environment:
+      OPENSEARCH_HOSTS: '["http://opensearch:9200"]'
+      DISABLE_SECURITY_DASHBOARDS_PLUGIN: "true"
+    ports: ["5601:5601"]
+    depends_on: [opensearch]
+  fluentd:
+    build: ./fluentd
+    volumes: ["./fluentd/fluent.conf:/fluentd/etc/fluent.conf:ro"]
+    ports: ["24224:24224", "5140:5140/udp"]
+    depends_on: [opensearch]
