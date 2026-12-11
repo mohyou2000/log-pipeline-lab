@@ -10,5 +10,10 @@ logger -n 127.0.0.1 -P 5140 -d "test message from lab"
 ```
 Dashboards: http://localhost:5601. Security is disabled for local lab use only. Do not expose these ports.
 
+## Dashboards as code
+`opensearch/index-template.json` maps the five fields the pipeline writes (`@timestamp`, `message`, `host`, `ident`, `pid`) and turns dynamic mapping off, so a stray field cannot change the shape of the index. `opensearch/dashboards/lab-dashboards.ndjson` holds the saved objects for the dashboard: log volume, error-pattern lines, top hosts, top programs and a table of recent lines. Both are version controlled and imported into a running stack; `docs/dashboards.md` has the commands and explains what each panel answers.
+
+`python3 scripts/validate_dashboards.py` checks the objects without OpenSearch: the index pattern matches the `logstash_prefix` in `fluentd/fluent.conf`, the template covers the same index names and maps every field the panels use, every reference between objects resolves, the visualization and search JSON parses, and the panels do not overlap. `tests/test_validate_dashboards.py` runs it against the repo's objects and against eight broken copies, one per check.
+
 ## Generate test logs
 `python3 scripts/generate_logs.py --count 500 > sample.log` creates synthetic syslog lines (mixed hosts, apps, severities) to feed the pipeline while you learn OpenSearch queries. Use `--rate` to stream them live, `--seed` for reproducible output.

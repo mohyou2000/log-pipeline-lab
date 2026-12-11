@@ -1,0 +1,43 @@
+{
+  "index_patterns": ["lab-logs-*"],
+  "priority": 100,
+  "_meta": {
+    "description": "Index template for the Fluentd to OpenSearch lab pipeline. Fields are the ones Fluentd's syslog input produces plus the @timestamp that logstash_format adds.",
+    "managed_by": "log-pipeline-lab"
+  },
+  "template": {
+    "settings": {
+      "number_of_shards": 1,
+      "number_of_replicas": 0,
+      "index": {
+        "refresh_interval": "5s"
+      }
+    },
+    "mappings": {
+      "dynamic": false,
+      "properties": {
+        "@timestamp": {
+          "type": "date"
+        },
+        "message": {
+          "type": "text",
+          "fields": {
+            "keyword": {
+              "type": "keyword",
+              "ignore_above": 1024
+            }
+          }
+        },
+        "host": {
+          "type": "keyword"
+        },
+        "ident": {
+          "type": "keyword"
+        },
+        "pid": {
+          "type": "keyword"
+        }
+      }
+    }
+  }
+}
