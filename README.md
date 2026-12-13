@@ -4,6 +4,14 @@
 
 Small centralized logging lab: Fluentd receives logs over forward/syslog and writes them to OpenSearch, with OpenSearch Dashboards to search them.
 
+## Checks you can run here
+
+```bash
+make check
+```
+
+119 checks, none of which need OpenSearch: the dashboard saved objects and index template against the Fluentd config (101) and the validator against eight deliberately broken copies (18). Needs `python3`.
+
 ```bash
 docker compose up -d
 logger -n 127.0.0.1 -P 5140 -d "test message from lab"
