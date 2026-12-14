@@ -25,3 +25,12 @@ Dashboards: http://localhost:5601. Security is disabled for local lab use only. 
 
 ## Generate test logs
 `python3 scripts/generate_logs.py --count 500 > sample.log` creates synthetic syslog lines (mixed hosts, apps, severities) to feed the pipeline while you learn OpenSearch queries. Use `--rate` to stream them live, `--seed` for reproducible output.
+
+## Other labs in this series
+
+- [zabbix-monitoring-lab](https://github.com/mohyou2000/zabbix-monitoring-lab) - Compose Zabbix stack, hand-written templates, a Python API toolkit, and NOC checks that run against a saved `/proc` tree.
+- [grafana-prometheus-lab](https://github.com/mohyou2000/grafana-prometheus-lab) - Provisioned Grafana with Prometheus and Zabbix datasources, dashboards as JSON, and an alert rule audit that runs on the files.
+- [ansible-zabbix-agent](https://github.com/mohyou2000/ansible-zabbix-agent) - Ansible role that rolls out Zabbix Agent 2 on Debian/Ubuntu, with host registration through the JSON-RPC API.
+- [windows-server-virtualization-lab](https://github.com/mohyou2000/windows-server-virtualization-lab) - PowerShell for Hyper-V and PowerCLI inventory, with Python reviews that read the saved exports.
+
+Each one stands alone: its own compose file or playbook, its own checks, nothing shared between them.
