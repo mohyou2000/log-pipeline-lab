@@ -18,6 +18,8 @@ logger -n 127.0.0.1 -P 5140 -d "test message from lab"
 ```
 Dashboards: http://localhost:5601. Security is disabled for local lab use only. Do not expose these ports.
 
+`docs/how-it-fits.md` has the one-page map: the two inputs, the index the template shapes, and which file is responsible for each part.
+
 ## Dashboards as code
 `opensearch/index-template.json` maps the five fields the pipeline writes (`@timestamp`, `message`, `host`, `ident`, `pid`) and turns dynamic mapping off, so a stray field cannot change the shape of the index. `opensearch/dashboards/lab-dashboards.ndjson` holds the saved objects for the dashboard: log volume, error-pattern lines, top hosts, top programs and a table of recent lines. Both are version controlled and imported into a running stack; `docs/dashboards.md` has the commands and explains what each panel answers.
 
