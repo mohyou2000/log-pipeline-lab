@@ -297,6 +297,21 @@ def main(argv=None):
         elif kind == "dashboard":
             validate_dashboard(obj, ids, references_by_name)
 
+    compose_path = os.path.join(REPO_ROOT, "docker-compose.yml")
+    check("docker-compose.yml exists", os.path.exists(compose_path))
+    published = []
+    if os.path.exists(compose_path):
+        with open(compose_path) as handle:
+            for line in handle:
+                if "ports:" not in line:
+                    continue
+                published.extend(re.findall(r'"([^"]+)"', line))
+    check("docker-compose.yml publishes at least one port", bool(published))
+    check(
+        "every published port is bound to 127.0.0.1",
+        all(entry.startswith("127.0.0.1:") for entry in published),
+    )
+
     print()
     if failures:
         print("{} of {} checks failed".format(len(failures), checks))

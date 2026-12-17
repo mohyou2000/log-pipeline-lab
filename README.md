@@ -10,13 +10,13 @@ Small centralized logging lab: Fluentd receives logs over forward/syslog and wri
 make check
 ```
 
-119 checks, none of which need OpenSearch: the dashboard saved objects and index template against the Fluentd config (101) and the validator against eight deliberately broken copies (18). Needs `python3`.
+122 checks, none of which need OpenSearch: the dashboard saved objects, index template and published ports against the Fluentd config (104) and the validator against eight deliberately broken copies (18). Needs `python3`.
 
 ```bash
 docker compose up -d
 logger -n 127.0.0.1 -P 5140 -d "test message from lab"
 ```
-Dashboards: http://localhost:5601. Security is disabled for local lab use only. Do not expose these ports.
+Dashboards: http://localhost:5601. Every published port is bound to 127.0.0.1, so the stack answers on this machine only, which is what makes the disabled security acceptable here. Do not change that binding or put this stack on a shared network.
 
 `docs/how-it-fits.md` has the one-page map: the two inputs, the index the template shapes, and which file is responsible for each part.
 
